@@ -7,4 +7,4 @@ Students
 class="{{ request()->routeIs('courses.*') ? 'active' : '' }}">
 Courses
 </a>
-</div>
+</div>  
