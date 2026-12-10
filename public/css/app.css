@@ -84,6 +84,7 @@ td {
 .form-group input[type="password"],
 .form-group input[type="date"],
 .form-group input[type="number"],
+.form-group input[type="search"],
 .form-group select,
 .form-group textarea {
     width: 100%;
@@ -100,4 +101,26 @@ td {
 }
 .inline-form {
     display: inline;
+}
+
+/* Toolbar & Pagination */
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+}
+.toolbar .form-group {
+    margin-bottom: 0;
+}
+.toolbar .form-group input[type="search"] {
+    min-width: 240px;
+}
+#student-pagination {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }

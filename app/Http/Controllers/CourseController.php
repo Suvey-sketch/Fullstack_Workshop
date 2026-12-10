@@ -71,6 +71,22 @@ class CourseController extends Controller
         return redirect()->route('courses.index')->with('success', 'Course updated successfully.');
     }
 
+    public function search(Request $request)
+    {
+        $user = $request->user();
+        $search = trim((string) $request->input('search', ''));
+
+        $query = $user->is_admin
+            ? Course::query()
+            : $user->courses()->getQuery();
+
+        if ($search !== '') {
+            $query->where('name', 'like', '%' . $search . '%');
+        }
+
+        $courses = $query->latest()->get();
+        return response()->json($courses);
+    }
     public function destroy(Course $course)
     {
         Gate::authorize('manage-course', $course);
