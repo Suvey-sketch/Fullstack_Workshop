@@ -1,126 +1,137 @@
-* {
-    box-sizing: border-box;
-}
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-}
+/* Base navbar */
 .navbar {
-    background: #1f2937;
-    padding: 14px 24px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-.navbar a {
+    background-color: #111827; /* bg-gray-900 */
     color: #ffffff;
-    text-decoration: none;
-    margin-left: 20px;
-}
-.navbar .brand {
-    font-weight: bold;
-    font-size: 18px;
-    margin-left: 0;
-}
-.navbar a.active {
-    border-bottom: 2px solid #ffffff;
-}
-.container {
-    flex: 1;
-    width: 100%;
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 24px;
-}
-.footer {
-    background: #f3f4f6;
-    color: #555555;
-    text-align: center;
-    padding: 16px;
-    font-size: 14px;
-}
-.btn {
-    background: #2563eb;
-    color: #ffffff;
-    border: 0;
-    border-radius: 4px;
-    padding: 8px 14px;
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 14px;
-}
-.alert {
-    padding: 10px 14px;
-    margin-bottom: 16px;
-    border-radius: 4px;
-}
-.alert-success {
-    background: #e6f4ea;
-    color: #137333;
-}
-table {
-    border-collapse: collapse;
-    width: 100%;
-    margin-top: 16px;
-}
-th,
-td {
-    border: 1px solid #cccccc;
-    padding: 8px;
-    text-align: left;
-}
-.form-group {
-    margin-bottom: 16px;
-}
-.form-group label {
-    display: block;
-    margin-bottom: 4px;
-}
-.form-group input[type="text"],
-.form-group input[type="email"],
-.form-group input[type="password"],
-.form-group input[type="date"],
-.form-group input[type="number"],
-.form-group input[type="search"],
-.form-group select,
-.form-group textarea {
-    width: 100%;
-    max-width: 400px;
-    padding: 6px;
-}
-.form-group.checkbox label {
-    display: inline;
-}
-.error {
-    color: #c5221f;
-    font-size: 14px;
-    margin: 4px 0 0;
-}
-.inline-form {
-    display: inline;
+    border-bottom: 1px solid #1f2937; /* border-gray-800 */
 }
 
-/* Toolbar & Pagination */
-.toolbar {
+.navbar-inner {
+    max-width: 80rem; /* ~max-w-7xl */
+    margin: 0 auto;
+    padding: 14px 16px; /* py-3.5 px-4 */
     display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    gap: 16px;
-    margin-bottom: 16px;
-    flex-wrap: wrap;
-}
-.toolbar .form-group {
-    margin-bottom: 0;
-}
-.toolbar .form-group input[type="search"] {
-    min-width: 240px;
-}
-#student-pagination {
-    margin-top: 18px;
-    display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: flex-start;
     gap: 12px;
+}
+
+/* Brand ("Training Institute") - smaller on mobile */
+.navbar .brand {
+    font-size: 14px; /* text-sm */
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar .brand:hover {
+    color: #e5e7eb;
+}
+
+/* Nav links container - mobile stacked on the left */
+.navbar-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+}
+
+/* Mobile order: Students (1) -> Log Out (2) -> Courses (3) */
+.nav-students {
+    order: 1;
+}
+
+.nav-logout-form {
+    order: 2;
+    display: inline;
+    margin: 0;
+}
+
+.nav-courses {
+    order: 3;
+}
+
+/* Links & buttons */
+.navbar-links a,
+.navbar-links .btn-logout {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 14px; /* py-2 px-3.5 */
+    border-radius: 8px; /* rounded-lg */
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.25;
+    text-decoration: none;
+    white-space: nowrap;
+    transition:
+        background-color 0.15s ease,
+        color 0.15s ease;
+}
+
+.navbar-links a {
+    color: #d1d5db; /* text-gray-300 */
+}
+
+.navbar-links a:hover {
+    background-color: #1f2937; /* hover:bg-gray-800 */
+    color: #ffffff;
+}
+
+.navbar-links a.active {
+    background-color: #2563eb; /* bg-blue-600 */
+    color: #ffffff;
+}
+
+/* Red Log Out button */
+.navbar-links .btn-logout {
+    background-color: #dc2626; /* bg-red-600 */
+    color: #ffffff;
+    border: 0;
+    cursor: pointer;
+}
+
+.navbar-links .btn-logout:hover {
+    background-color: #b91c1c; /* hover:bg-red-700 */
+}
+
+/* Desktop / wider screens (640px and up) */
+@media (min-width: 640px) {
+    .navbar-inner {
+        padding: 14px 24px;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .navbar .brand {
+        font-size: 18px; /* sm:text-lg */
+    }
+
+    .navbar-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+    }
+
+    /* Restore desktop order: Students (1) -> Courses (2) -> Log Out (3) */
+    .nav-students {
+        order: 1;
+    }
+
+    .nav-courses {
+        order: 2;
+    }
+
+    .nav-logout-form {
+        order: 3;
+    }
+}
+
+@media (min-width: 1024px) {
+    .navbar-inner {
+        padding-left: 32px;
+        padding-right: 32px;
+    }
 }
