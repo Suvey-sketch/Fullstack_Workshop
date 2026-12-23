@@ -5,6 +5,10 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Validation\Rule;
 
+Route::get('/', function () {
+    return redirect()->route('students.index');
+});
+
 Route::get('/students', function () {
     $students = Student::all();
 
